@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skill Games — QuickHire</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<div class="dashboard-page">
+  <div class="dashboard-layout">
+    <!-- sidebar injected by JS -->
+    <main class="main-content">
+      <div class="dash-header">
+        <h1>🎮 Skill Games</h1>
+        <p>Play games, earn points, impress recruiters. Your scores appear on your public profile.</p>
+      </div>
+
+      <!-- POINTS SUMMARY -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:2rem">
+        <div class="stat-card">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-info"><div class="num user-points">1240</div><div class="lbl">Total Points</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🎯</div>
+          <div class="stat-info"><div class="num">12</div><div class="lbl">Games Played</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🏆</div>
+          <div class="stat-info"><div class="num">#12</div><div class="lbl">Leaderboard Rank</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🏅</div>
+          <div class="stat-info"><div class="num">4</div><div class="lbl">Badges Earned</div></div>
+        </div>
+      </div>
+
+      <!-- ACTIVE GAME AREA -->
+      <div class="dash-card" style="margin-bottom:1.5rem" id="gameContainer">
+        <h3 id="gameTitle">🧩 Logic Puzzle Challenge</h3>
+        <div id="gameStart">
+          <p style="color:var(--sky-pale);font-size:0.9rem;margin-bottom:1.5rem">Answer 5 logic questions as fast as you can. Each correct answer earns you points. Faster answers = more bonus points!</p>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem">
+            <div style="padding:0.8rem 1.2rem;background:rgba(255,255,255,0.04);border-radius:10px;font-size:0.85rem"><span style="color:var(--accent)">⏱</span> 30 sec per question</div>
+            <div style="padding:0.8rem 1.2rem;background:rgba(255,255,255,0.04);border-radius:10px;font-size:0.85rem"><span style="color:var(--accent2)">⭐</span> Up to +50 pts per Q</div>
+            <div style="padding:0.8rem 1.2rem;background:rgba(255,255,255,0.04);border-radius:10px;font-size:0.85rem"><span style="color:#22c55e">🏆</span> Result on your profile</div>
+          </div>
+          <button class="btn btn-primary btn-lg" onclick="startGame()">🚀 Start Game</button>
+        </div>
+        <div id="gamePlay" style="display:none">
+          <div class="game-timer">
+            <div style="font-size:0.85rem;color:var(--text-light)">Q <span id="qNum">1</span>/5</div>
+            <div class="timer-bar"><div class="timer-fill" id="timerBar" style="width:100%"></div></div>
+            <div class="game-score" id="scoreDisplay">0 pts</div>
+          </div>
+          <div class="game-area">
+            <div class="game-question" id="question"></div>
+            <div class="game-options" id="options"></div>
+          </div>
+        </div>
+        <div id="gameEnd" style="display:none;text-align:center">
+          <div style="font-size:3rem;margin-bottom:1rem" id="resultEmoji">🎉</div>
+          <h3 id="resultTitle" style="font-size:1.8rem;margin-bottom:0.5rem">Great Job!</h3>
+          <p id="resultMsg" style="color:var(--sky-pale);margin-bottom:1.5rem"></p>
+          <div style="display:inline-flex;align-items:center;gap:0.5rem;background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.3);color:var(--accent2);padding:0.6rem 1.4rem;border-radius:50px;font-size:1.1rem;font-weight:700;margin-bottom:2rem" id="earnedPts"></div>
+          <br>
+          <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+            <button class="btn btn-primary" onclick="startGame()">🔁 Play Again</button>
+            <button class="btn btn-outline" onclick="chooseGame('code')">💻 Try Code Sprint</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- GAME SELECTION -->
+      <h3 style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:1rem">Choose a Game</h3>
+      <div class="games-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+        <div class="game-card" onclick="chooseGame('logic')" id="card-logic" style="border:2px solid var(--sky)">
+          <div class="game-icon">🧩</div>
+          <h3>Logic Puzzles</h3>
+          <p>Reasoning & problem solving</p>
+          <div class="game-points">⭐ +50 pts</div>
+          <div class="difficulty"><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div></div>
+        </div>
+        <div class="game-card" onclick="chooseGame('number')" id="card-number">
+          <div class="game-icon">🔢</div>
+          <h3>Number Crunch</h3>
+          <p>Speed maths & aptitude</p>
+          <div class="game-points">⭐ +40 pts</div>
+          <div class="difficulty"><div class="dot filled"></div><div class="dot"></div><div class="dot"></div></div>
+        </div>
+        <div class="game-card" onclick="chooseGame('pattern')" id="card-pattern">
+          <div class="game-icon">🎯</div>
+          <h3>Pattern Finder</h3>
+          <p>Spot the sequence</p>
+          <div class="game-points">⭐ +60 pts</div>
+          <div class="difficulty"><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div></div>
+        </div>
+        <div class="game-card" onclick="chooseGame('verbal')" id="card-verbal">
+          <div class="game-icon">📝</div>
+          <h3>Word & Verbal</h3>
+          <p>Language & comprehension</p>
+          <div class="game-points">⭐ +45 pts</div>
+          <div class="difficulty"><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="../../js/main.js"></script>
+<script src="../../js/dashboard.js"></script>
+<script>
+const QUESTIONS = {
+  logic: [
+    { q: "If all Bloops are Razzles, and all Razzles are Lazzles — are all Bloops definitely Lazzles?", opts: ["Yes, definitely", "No, not necessarily", "Cannot be determined", "Only some are"], ans: 0 },
+    { q: "A train travels 60 km in 1 hour. How far will it travel in 2.5 hours at the same speed?", opts: ["120 km", "150 km", "180 km", "90 km"], ans: 1 },
+    { q: "Which number comes next in: 2, 4, 8, 16, 32, ___?", opts: ["48", "56", "64", "72"], ans: 2 },
+    { q: "If it takes 5 machines 5 minutes to make 5 widgets, how long does 1 machine take to make 1 widget?", opts: ["1 minute", "5 minutes", "25 minutes", "0.2 minutes"], ans: 1 },
+    { q: "A is the brother of B. B is the sister of C. C is the son of D. How is D related to A?", opts: ["Grandfather", "Father", "Uncle", "Parent"], ans: 3 },
+  ],
+  number: [
+    { q: "What is 15% of 240?", opts: ["36", "42", "30", "48"], ans: 0 },
+    { q: "A shirt costs ₹400. After a 25% discount, what is the price?", opts: ["₹300", "₹350", "₹280", "₹320"], ans: 0 },
+    { q: "If 8 workers can finish a job in 6 days, how many days will 12 workers take?", opts: ["4 days", "5 days", "3 days", "6 days"], ans: 0 },
+    { q: "Speed = 72 km/h. Convert to m/s.", opts: ["20 m/s", "18 m/s", "25 m/s", "15 m/s"], ans: 0 },
+    { q: "What is the average of 48, 56, 72, 60, 54?", opts: ["58", "60", "62", "56"], ans: 0 },
+  ],
+  pattern: [
+    { q: "What comes next: 1, 1, 2, 3, 5, 8, ___?", opts: ["11", "12", "13", "15"], ans: 2 },
+    { q: "Complete: A, C, E, G, ___?", opts: ["H", "I", "J", "K"], ans: 1 },
+    { q: "Next term: 3, 6, 12, 24, ___?", opts: ["36", "42", "48", "60"], ans: 2 },
+    { q: "What's the missing number: 7, 14, __, 56, 112?", opts: ["21", "28", "35", "42"], ans: 1 },
+    { q: "Complete the series: 1, 4, 9, 16, 25, ___?", opts: ["30", "32", "36", "42"], ans: 2 },
+  ],
+  verbal: [
+    { q: "Choose the word most similar in meaning to BENEVOLENT:", opts: ["Cruel", "Generous", "Stubborn", "Silent"], ans: 1 },
+    { q: "BOOK is to LIBRARY as PAINTING is to:", opts: ["Artist", "Colour", "Gallery", "Canvas"], ans: 2 },
+    { q: "Which word is the ODD ONE OUT: Apple, Mango, Carrot, Banana?", opts: ["Apple", "Mango", "Carrot", "Banana"], ans: 2 },
+    { q: "Find the antonym of TRANSPARENT:", opts: ["Clear", "Opaque", "Bright", "Shiny"], ans: 1 },
+    { q: "Doctor is to Hospital as Teacher is to:", opts: ["Student", "School", "Book", "Lesson"], ans: 1 },
+  ]
+};
+
+let currentGame = 'logic';
+let currentQ = 0;
+let score = 0;
+let timer;
+let timeLeft = 30;
+let answered = false;
+
+function chooseGame(type) {
+  currentGame = type;
+  document.querySelectorAll('.game-card').forEach(c => c.style.border = '');
+  const card = document.getElementById('card-' + type);
+  if (card) card.style.border = '2px solid var(--sky)';
+  const titles = { logic:'🧩 Logic Puzzle Challenge', number:'🔢 Number Crunch', pattern:'🎯 Pattern Finder', verbal:'📝 Word & Verbal' };
+  document.getElementById('gameTitle').textContent = titles[type];
+  resetGame();
+}
+
+function resetGame() {
+  currentQ = 0; score = 0; answered = false;
+  clearInterval(timer);
+  document.getElementById('gameStart').style.display = 'block';
+  document.getElementById('gamePlay').style.display = 'none';
+  document.getElementById('gameEnd').style.display = 'none';
+}
+
+function startGame() {
+  currentQ = 0; score = 0;
+  document.getElementById('gameStart').style.display = 'none';
+  document.getElementById('gamePlay').style.display = 'block';
+  document.getElementById('gameEnd').style.display = 'none';
+  showQuestion();
+}
+
+function showQuestion() {
+  const qs = QUESTIONS[currentGame];
+  if (currentQ >= qs.length) { endGame(); return; }
+  answered = false;
+  const q = qs[currentQ];
+  document.getElementById('qNum').textContent = currentQ + 1;
+  document.getElementById('question').textContent = q.q;
+  document.getElementById('scoreDisplay').textContent = score + ' pts';
+  const optsEl = document.getElementById('options');
+  optsEl.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'game-option'; btn.textContent = opt;
+    btn.onclick = () => selectAnswer(i, btn);
+    optsEl.appendChild(btn);
+  });
+  timeLeft = 30;
+  document.getElementById('timerBar').style.width = '100%';
+  clearInterval(timer);
+  timer = setInterval(() => {
+    timeLeft--;
+    document.getElementById('timerBar').style.width = (timeLeft/30*100) + '%';
+    if (timeLeft <= 5) document.getElementById('timerBar').style.background = '#ef4444';
+    else document.getElementById('timerBar').style.background = '';
+    if (timeLeft <= 0) { clearInterval(timer); if (!answered) autoSkip(); }
+  }, 1000);
+}
+
+function selectAnswer(idx, btn) {
+  if (answered) return;
+  answered = true;
+  clearInterval(timer);
+  const q = QUESTIONS[currentGame][currentQ];
+  const allBtns = document.querySelectorAll('.game-option');
+  allBtns[q.ans].classList.add('correct');
+  if (idx === q.ans) {
+    const pts = 30 + Math.floor(timeLeft * 1.5);
+    score += pts;
+    showToast(`✅ Correct! +${pts} pts`);
+  } else {
+    btn.classList.add('wrong');
+    showToast('❌ Wrong answer', 'error');
+  }
+  setTimeout(() => { currentQ++; showQuestion(); }, 1200);
+}
+
+function autoSkip() {
+  const q = QUESTIONS[currentGame][currentQ];
+  document.querySelectorAll('.game-option')[q.ans].classList.add('correct');
+  showToast("⏰ Time's up!", 'error');
+  setTimeout(() => { currentQ++; showQuestion(); }, 1200);
+}
+
+function endGame() {
+  clearInterval(timer);
+  document.getElementById('gamePlay').style.display = 'none';
+  document.getElementById('gameEnd').style.display = 'block';
+  const pct = score / 250;
+  let emoji, title, msg;
+  if (pct >= 0.8) { emoji='🏆'; title='Excellent!'; msg='You nailed it! Top-tier performance.'; }
+  else if (pct >= 0.5) { emoji='🎯'; title='Good Job!'; msg='Solid performance. Keep practising!'; }
+  else { emoji='💪'; title='Keep Going!'; msg="Don't give up — every game makes you better!"; }
+  document.getElementById('resultEmoji').textContent = emoji;
+  document.getElementById('resultTitle').textContent = title;
+  document.getElementById('resultMsg').textContent = msg;
+  document.getElementById('earnedPts').textContent = `⭐ +${score} points earned!`;
+  // Update stored points
+  const user = JSON.parse(localStorage.getItem('qh_user') || '{}');
+  user.points = (user.points || 0) + score;
+  localStorage.setItem('qh_user', JSON.stringify(user));
+  document.querySelectorAll('.user-points').forEach(el => el.textContent = user.points);
+}
+</script>
+</body>
+</html>

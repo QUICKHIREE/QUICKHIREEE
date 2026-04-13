@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — QuickHire</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<div class="dashboard-page">
+  <div class="dashboard-layout">
+    <main class="main-content">
+      <div class="dash-header">
+        <h1>⚙️ Settings</h1>
+        <p>Manage your account, notifications, and privacy preferences.</p>
+      </div>
+
+      <!-- ACCOUNT SETTINGS -->
+      <div class="dash-card" style="margin-bottom:1.5rem">
+        <h3>👤 Account Settings</h3>
+        <div style="display:flex;flex-direction:column;gap:1.2rem;margin-top:1.2rem">
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+            <div class="form-group" style="margin:0">
+              <label style="font-size:0.82rem;color:var(--sky-pale);display:block;margin-bottom:0.4rem">Full Name</label>
+              <input type="text" id="settingName" placeholder="Your full name">
+            </div>
+            <div class="form-group" style="margin:0">
+              <label style="font-size:0.82rem;color:var(--sky-pale);display:block;margin-bottom:0.4rem">Phone Number</label>
+              <input type="tel" id="settingPhone" placeholder="+91 9876543210">
+            </div>
+          </div>
+
+          <div class="form-group" style="margin:0">
+            <label style="font-size:0.82rem;color:var(--sky-pale);display:block;margin-bottom:0.4rem">Email Address</label>
+            <input type="email" id="settingEmail" placeholder="you@example.com">
+          </div>
+
+          <div class="form-group" style="margin:0">
+            <label style="font-size:0.82rem;color:var(--sky-pale);display:block;margin-bottom:0.4rem">Location</label>
+            <input type="text" id="settingLocation" placeholder="e.g. Kozhikode, Kerala">
+          </div>
+
+          <div>
+            <button class="btn btn-primary" style="padding:0.55rem 1.4rem" onclick="saveAccountSettings()">Save Changes</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHANGE PASSWORD -->
+      <div class="dash-card" style="margin-bottom:1.5rem">
+        <h3>🔒 Change Password</h3>
+        <div style="display:flex;flex-direction:column;gap:1rem;margin-top:1.2rem;max-width:460px">
+          <div class="form-group" style="margin:0">
+            <label style="font-size:0.82rem;color:var(--sky-pale);display:block;margin-bottom:0.4rem">Current Password</label>
+            <input type="password" placeholder="••••••••">
+          </div>
+          <div class="form-group" style="margin:0">
+            <label style="font-size:0.82rem;color:var(--sky-pale);display:block;margin-bottom:0.4rem">New Password</label>
+            <input type="password" placeholder="Min. 8 characters">
+          </div>
+          <div class="form-group" style="margin:0">
+            <label style="font-size:0.82rem;color:var(--sky-pale);display:block;margin-bottom:0.4rem">Confirm New Password</label>
+            <input type="password" placeholder="Repeat new password">
+          </div>
+          <div>
+            <button class="btn btn-outline" style="padding:0.55rem 1.4rem" onclick="showToast('Password updated successfully!')">Update Password</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOTIFICATIONS -->
+      <div class="dash-card" style="margin-bottom:1.5rem">
+        <h3>🔔 Notification Preferences</h3>
+        <div style="display:flex;flex-direction:column;gap:0.8rem;margin-top:1.2rem">
+
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:0.8rem;background:rgba(255,255,255,0.04);border-radius:10px">
+            <div>
+              <div style="font-size:0.9rem;font-weight:600">New Job Matches</div>
+              <div style="font-size:0.78rem;color:var(--text-light)">Get notified when AI finds a new match</div>
+            </div>
+            <label style="position:relative;display:inline-block;width:44px;height:24px;cursor:pointer">
+              <input type="checkbox" checked style="opacity:0;width:0;height:0" onchange="toggleNotif(this,'Job Matches')">
+              <span id="tog1" style="position:absolute;inset:0;background:var(--sky);border-radius:50px;transition:0.3s"></span>
+              <span style="position:absolute;top:3px;left:3px;width:18px;height:18px;background:#fff;border-radius:50%;transition:0.3s;transform:translateX(20px)"></span>
+            </label>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:0.8rem;background:rgba(255,255,255,0.04);border-radius:10px">
+            <div>
+              <div style="font-size:0.9rem;font-weight:600">Recruiter Messages</div>
+              <div style="font-size:0.78rem;color:var(--text-light)">Get notified on new recruiter messages</div>
+            </div>
+            <label style="position:relative;display:inline-block;width:44px;height:24px;cursor:pointer">
+              <input type="checkbox" checked style="opacity:0;width:0;height:0" onchange="toggleNotif(this,'Recruiter Messages')">
+              <span style="position:absolute;inset:0;background:var(--sky);border-radius:50px;transition:0.3s"></span>
+              <span style="position:absolute;top:3px;left:3px;width:18px;height:18px;background:#fff;border-radius:50%;transition:0.3s;transform:translateX(20px)"></span>
+            </label>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:0.8rem;background:rgba(255,255,255,0.04);border-radius:10px">
+            <div>
+              <div style="font-size:0.9rem;font-weight:600">Squad Gig Alerts</div>
+              <div style="font-size:0.78rem;color:var(--text-light)">Get notified of available weekend gigs</div>
+            </div>
+            <label style="position:relative;display:inline-block;width:44px;height:24px;cursor:pointer">
+              <input type="checkbox" checked style="opacity:0;width:0;height:0" onchange="toggleNotif(this,'Gig Alerts')">
+              <span style="position:absolute;inset:0;background:var(--sky);border-radius:50px;transition:0.3s"></span>
+              <span style="position:absolute;top:3px;left:3px;width:18px;height:18px;background:#fff;border-radius:50%;transition:0.3s;transform:translateX(20px)"></span>
+            </label>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:0.8rem;background:rgba(255,255,255,0.04);border-radius:10px">
+            <div>
+              <div style="font-size:0.9rem;font-weight:600">Weekly Digest Email</div>
+              <div style="font-size:0.78rem;color:var(--text-light)">Weekly summary of your activity</div>
+            </div>
+            <label style="position:relative;display:inline-block;width:44px;height:24px;cursor:pointer">
+              <input type="checkbox" style="opacity:0;width:0;height:0" onchange="toggleNotif(this,'Weekly Digest')">
+              <span style="position:absolute;inset:0;background:rgba(255,255,255,0.15);border-radius:50px;transition:0.3s"></span>
+              <span style="position:absolute;top:3px;left:3px;width:18px;height:18px;background:#fff;border-radius:50%;transition:0.3s"></span>
+            </label>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- PRIVACY -->
+      <div class="dash-card" style="margin-bottom:1.5rem">
+        <h3>🛡️ Privacy</h3>
+        <div style="display:flex;flex-direction:column;gap:0.8rem;margin-top:1.2rem">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:0.8rem;background:rgba(255,255,255,0.04);border-radius:10px">
+            <div>
+              <div style="font-size:0.9rem;font-weight:600">Public Profile</div>
+              <div style="font-size:0.78rem;color:var(--text-light)">Allow recruiters to find your profile</div>
+            </div>
+            <label style="position:relative;display:inline-block;width:44px;height:24px;cursor:pointer">
+              <input type="checkbox" checked style="opacity:0;width:0;height:0" onchange="toggleNotif(this,'Public Profile')">
+              <span style="position:absolute;inset:0;background:var(--sky);border-radius:50px;transition:0.3s"></span>
+              <span style="position:absolute;top:3px;left:3px;width:18px;height:18px;background:#fff;border-radius:50%;transition:0.3s;transform:translateX(20px)"></span>
+            </label>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:0.8rem;background:rgba(255,255,255,0.04);border-radius:10px">
+            <div>
+              <div style="font-size:0.9rem;font-weight:600">Show Game Scores</div>
+              <div style="font-size:0.78rem;color:var(--text-light)">Display skill scores on your public profile</div>
+            </div>
+            <label style="position:relative;display:inline-block;width:44px;height:24px;cursor:pointer">
+              <input type="checkbox" checked style="opacity:0;width:0;height:0" onchange="toggleNotif(this,'Game Scores')">
+              <span style="position:absolute;inset:0;background:var(--sky);border-radius:50px;transition:0.3s"></span>
+              <span style="position:absolute;top:3px;left:3px;width:18px;height:18px;background:#fff;border-radius:50%;transition:0.3s;transform:translateX(20px)"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- DANGER ZONE -->
+      <div class="dash-card" style="border-color:rgba(239,68,68,0.3)">
+        <h3 style="color:#ef4444">⚠️ Danger Zone</h3>
+        <div style="display:flex;gap:1rem;margin-top:1rem;flex-wrap:wrap">
+          <button class="btn btn-outline" style="border-color:rgba(239,68,68,0.4);color:#ef4444;font-size:0.85rem" onclick="if(confirm('Log out of all devices?')) showToast('Logged out of all devices')">Logout All Devices</button>
+          <button class="btn btn-outline" style="border-color:rgba(239,68,68,0.4);color:#ef4444;font-size:0.85rem" onclick="if(confirm('Delete your account? This cannot be undone.')) { localStorage.removeItem('qh_user'); window.location.href='../../index.html'; }">Delete Account</button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="../../js/main.js"></script>
+<script src="../../js/dashboard.js"></script>
+<script>
+  // Pre-fill settings from stored user
+  window.addEventListener('DOMContentLoaded', () => {
+    const user = JSON.parse(localStorage.getItem('qh_user') || '{}');
+    if (document.getElementById('settingName')) document.getElementById('settingName').value = user.name || '';
+    if (document.getElementById('settingEmail')) document.getElementById('settingEmail').value = user.email || '';
+  });
+
+  function saveAccountSettings() {
+    const user = JSON.parse(localStorage.getItem('qh_user') || '{}');
+    user.name = document.getElementById('settingName').value || user.name;
+    user.email = document.getElementById('settingEmail').value || user.email;
+    localStorage.setItem('qh_user', JSON.stringify(user));
+    showToast('Settings saved successfully! ✅');
+  }
+
+  function toggleNotif(checkbox, label) {
+    showToast(`${label} notifications ${checkbox.checked ? 'enabled' : 'disabled'}`);
+  }
+</script>
+</body>
+</html>

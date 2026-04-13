@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up — QuickHire</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">Quick<span>Hire</span> ⚡</a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="login.html" class="btn btn-outline">Login</a></li>
+  </ul>
+</nav>
+
+<div class="auth-page" style="align-items:flex-start;padding-top:90px">
+  <div style="max-width:560px;width:100%;margin:0 auto">
+    <div class="auth-card">
+      <h2>Join QuickHire ⚡</h2>
+      <p class="subtitle">Create your free account and get hired faster</p>
+
+      <!-- ROLE SELECTION -->
+      <div class="form-group">
+        <label>I am a...</label>
+        <div class="role-select">
+          <div class="role-option active" data-role="jobseeker" onclick="selectRole(this)">
+            <span class="role-icon">👤</span>Job Seeker
+          </div>
+          <div class="role-option" data-role="employer" onclick="selectRole(this)">
+            <span class="role-icon">🏢</span>Employer
+          </div>
+          <div class="role-option" data-role="student" onclick="selectRole(this)">
+            <span class="role-icon">🎓</span>Student
+          </div>
+        </div>
+        <input type="hidden" id="selectedRole" value="jobseeker">
+      </div>
+
+      <form id="signupForm">
+        <div class="input-row">
+          <div class="form-group">
+            <label for="fullname">Full Name</label>
+            <input type="text" id="fullname" placeholder="Your full name" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="+91 9876543210">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group" id="collegeField" style="display:none">
+          <label for="college">College / University</label>
+          <input type="text" id="college" placeholder="e.g. NIT Trichy">
+        </div>
+        <div class="form-group" id="companyField" style="display:none">
+          <label for="company">Company Name</label>
+          <input type="text" id="company" placeholder="e.g. TechCorp Pvt. Ltd.">
+        </div>
+        <div class="form-group">
+          <label for="skills">Primary Skills (comma-separated)</label>
+          <input type="text" id="skills" placeholder="e.g. React, Python, UI Design">
+        </div>
+        <div class="input-row">
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Min. 8 characters" required>
+          </div>
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword" placeholder="Repeat password" required>
+          </div>
+        </div>
+
+        <!-- PASSWORD STRENGTH -->
+        <div id="strengthBar" style="margin-bottom:1rem;display:none">
+          <div style="display:flex;justify-content:space-between;margin-bottom:0.3rem">
+            <span style="font-size:0.78rem;color:var(--text-light)">Password strength</span>
+            <span id="strengthLabel" style="font-size:0.78rem"></span>
+          </div>
+          <div style="background:rgba(255,255,255,0.1);border-radius:50px;height:5px">
+            <div id="strengthFill" style="height:100%;border-radius:50px;transition:all 0.3s;width:0"></div>
+          </div>
+        </div>
+
+        <div class="checkbox-group" style="margin-bottom:1.2rem">
+          <input type="checkbox" id="terms" required>
+          <label for="terms">I agree to the <a href="#" style="color:var(--accent)">Terms of Service</a> and <a href="#" style="color:var(--accent)">Privacy Policy</a></label>
+        </div>
+        <div class="checkbox-group" style="margin-bottom:1.5rem">
+          <input type="checkbox" id="newsletter">
+          <label for="newsletter">Send me job alerts and platform updates</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:0.85rem">Create My Account 🚀</button>
+      </form>
+
+      <div class="form-divider"><span>or sign up with</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.7rem">
+        <button class="demo-btn" onclick="socialSignup('Google')">🔵 Google</button>
+        <button class="demo-btn" onclick="socialSignup('LinkedIn')">🔷 LinkedIn</button>
+      </div>
+
+      <div class="auth-switch">Already have an account? <a href="login.html">Login →</a></div>
+    </div>
+  </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script>
+  function selectRole(el) {
+    document.querySelectorAll('.role-option').forEach(o => o.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('selectedRole').value = el.dataset.role;
+    document.getElementById('collegeField').style.display = el.dataset.role === 'student' ? 'block' : 'none';
+    document.getElementById('companyField').style.display = el.dataset.role === 'employer' ? 'block' : 'none';
+  }
+
+  document.getElementById('password').addEventListener('input', function() {
+    const val = this.value;
+    const bar = document.getElementById('strengthBar');
+    const fill = document.getElementById('strengthFill');
+    const label = document.getElementById('strengthLabel');
+    if (!val) { bar.style.display='none'; return; }
+    bar.style.display = 'block';
+    let score = 0;
+    if (val.length >= 8) score++;
+    if (/[A-Z]/.test(val)) score++;
+    if (/[0-9]/.test(val)) score++;
+    if (/[^A-Za-z0-9]/.test(val)) score++;
+    const levels = [
+      {w:'25%',c:'#ef4444',t:'Weak'},
+      {w:'50%',c:'#f59e0b',t:'Fair'},
+      {w:'75%',c:'#4da8da',t:'Good'},
+      {w:'100%',c:'#22c55e',t:'Strong'},
+    ];
+    const l = levels[score-1] || levels[0];
+    fill.style.width = l.w; fill.style.background = l.c;
+    label.textContent = l.t; label.style.color = l.c;
+  });
+
+  document.getElementById('signupForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('fullname').value;
+    const email = document.getElementById('email').value;
+    const role = document.getElementById('selectedRole').value;
+    if (!document.getElementById('terms').checked) { showToast('Please accept the terms', 'error'); return; }
+    localStorage.setItem('qh_user', JSON.stringify({name, email, role, points: 50}));
+    showToast('Welcome to QuickHire! Account created 🎉');
+    setTimeout(() => window.location.href = 'dashboard/index.html', 1200);
+  });
+
+  function socialSignup(p) {
+    localStorage.setItem('qh_user', JSON.stringify({name:'New User',email:`user@${p.toLowerCase()}.com`,role:'jobseeker',points:50}));
+    showToast(`Signed up with ${p}!`);
+    setTimeout(() => window.location.href = 'dashboard/index.html', 1000);
+  }
+</script>
+</body>
+</html>
